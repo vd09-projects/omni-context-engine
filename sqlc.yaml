@@ -1,0 +1,18 @@
+version: "2"
+sql:
+  - engine: "postgresql"
+    schema: "storage/pg/sql/schema.sql"
+    queries: "storage/pg/sql/queries.sql"
+    gen:
+      go:
+        out: "storage/pg/sqlc"
+        package: "pgstore"
+        sql_package: "pgx/v5"
+        emit_json_tags: true
+        emit_prepared_queries: false
+        overrides:
+          - db_type: "vector"
+            go_type:
+              import: "github.com/pgvector/pgvector-go"
+              package: "pgvector"
+              type: "Vector"
