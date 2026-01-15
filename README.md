@@ -61,4 +61,8 @@ pgStore, _ := pg.New(pg.Config{Pool: pool, VectorDimensions: 128}) // set to emb
 cfg.Storage = pgStore
 ```
 
+### Demo client
+- Run `go run ./cmd/demo` for an end-to-end ingest + answer example using in-memory storage, hash embeddings, and sample text assets written to a temp dir. It inserts two small documents (refund policy and warranty) and answers a sample question using the top citation text.
+- Run `go run ./cmd/dataset-demo -data-dir /path/to/texts -question "your question"` to ingest a larger directory of `.txt/.md` files (downloaded from Kaggle/HuggingFace or your own docs) or fall back to a richer built-in synthetic dataset if no path is provided. Prints combined citation text as an answer with top matches.
+
 This repository intentionally avoids concrete implementations to keep the core API clean and embeddable. Plug in your preferred extractors, embedders, and storage adapters to fit your environment.
